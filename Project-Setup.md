@@ -30,7 +30,7 @@ Before you're able to start coding, VEXcode needs to know about the new files. T
 ./fix_v5code.sh
 ```
 
-Lastly, the project needs build information. This kept in a file called "makefile". Open it as a text document, and add the following lines at the end of the section "# location of the project source cpp and c files":
+The project still needs build information. This kept in a file called "makefile". Open it as a text document, and add the following lines at the end of the section "# location of the project source cpp and c files":
 ```
 SRC_C += $(wildcard core/src/*.cpp)
 SRC_C += $(wildcard core/src/*.c)
@@ -45,3 +45,5 @@ And this under the section "# location of include files that c and cpp files dep
 SRC_H += $(wildcard core/include/*.h)
 SRC_H += $(wildcard core/include/*/*.h)
 ```
+
+Finally, it is suggested you add a file called "core.h" to your include/ folder. it should look [something like this](https://github.com/RIT-VEX-U/2021-2022-BIG/blob/cbb57fe450c8837ef1034bc787fc434c0feae5d1/include/core.h). Note that the includes are listed as "../core/include".
