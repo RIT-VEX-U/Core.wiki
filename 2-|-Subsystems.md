@@ -43,7 +43,7 @@ std::vector<PurePursuit::hermite_point> path = {
 drive_system.pure_pursuit(path, 12, drive_motion_controller, 20, directionType::fwd) // (std::vector<PurePursuit::hermite_point> path, double radius, MotionController &motion, double res, directionType dir)
 ```
 
-All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the GenericAuto class (or the under development ACS system). For testing purposes, you can call them in a loop.
+All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [GenericAuto Class](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#generic-auto) (or the under development ACS system). For testing purposes, you can call them in a loop.
 
 ```C++
 GenericAuto auto1;
