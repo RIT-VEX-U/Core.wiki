@@ -21,6 +21,11 @@ _<u>Arcade Drive</u>_ - Acts somewhat to how modern racing video games are contr
 /* Arcade Drive */ drive_system.drive_arcade(controller.Axis3.position() / 100.0, controller.Axis1.position() / 100.0);
 ```
 
+#### Autonomous
+TankDrive has five different function for controlling the robot autonomously: `drive_forward()`, `turn_degrees()`, `drive_to_point()`, `turn_to_heading()`, and `pure_pursuit()`.
+
+In order to use any of these, TankDrive requires a tuned Odometry object when initialized. See "Odometry" below and "Robot Tuning" for instructions how to set these up.
+
 ## Mecanum Drive
 
 ## Odometry
