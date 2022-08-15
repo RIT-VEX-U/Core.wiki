@@ -16,6 +16,8 @@ _<u>Tank Drive</u>_ -  The left joystick controls the left-side motors, and the 
 
 _<u>Arcade Drive</u>_ - Acts somewhat to how modern racing video games are controlled. The left joystick controls the forward / backward speed, and the right joystick controls turning left / right. 
 
+Both functions also have an optional parameter called `power`, and refers to how the joystick is scaled to the motors. The higher the power is, the more control you have over low-speed maneuvers. Because the scaling is non-linear, it may feel weird to those who aren't used to it.
+
 ```C++
 drive_system.drive_tank(controller.Axis3.position() / 100.0, controller.Axis2.position() / 100.0);
 drive_system.drive_arcade(controller.Axis3.position() / 100.0, controller.Axis1.position() / 100.0);
