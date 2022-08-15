@@ -26,6 +26,24 @@ TankDrive has five different function for controlling the robot autonomously: `d
 
 In order to use any of these, TankDrive requires a tuned Odometry object when initialized. See [Odometry](https://github.com/RIT-VEX-U/Core/wiki/2-%7C-Subsystems#odometry) below and [Robot Tuning](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#odometry) for instructions how to set these up.
 
+<u>_Relative Motion_</u> (`drive_forward()` and `turn_degrees()`) - The robot will drive X inches forward, relative to it's current position, or turn X degrees relative to it's current rotation. Relative position functions are easier to program and understand, but can be inaccurate over time due to error buildup over multiple maneuvers.
+
+<u>_Absolute Motion_</u> (`drive_to_point()`, `turn_to_heading()` and `pure_pursuit()`) - The robot will drive to a specified point on the field (x,y), or turn to an absolute heading relative to the field (90 degrees forwards, positive counter-clockwise). This requires extra tuning, but will be much more accurate over multiple maneuvers. Pure pursuit allows for smooth turning and can save time over a stop-turn-continue approach, but is difficult to tune without a GUI path visualizer.
+
+<u>_Function Examples_</u>
+```C++
+drive_system.drive_forward(12, drive_motion_controller, directionType::fwd); // (double inches, MotionController &motion, directionType dir)
+drive_system.turn_degrees(90, turn_motion_controller); // (double degrees, MotionController &motion)
+drive_system.drive_to_point(24, 48, drive_motion_controller, directionType::fwd); // (double x, double y, MotionController &motion, vex::directionType dir)
+drive_system.turn_to_heading(180, turn_motion_controller); // (double heading_deg, MotionController &motion)
+
+std::vector<PurePursuit::hermite_point> path = {
+    {.x=0, .y=0, .dir=deg2rad(90), .mag=12},
+    {.x=24, .y=24, .dir=deg2rad(90), .mag=12}
+};
+drive_system.pure_pursuit(path, 12, drive_motion_controller, 20, directionType::fwd) // (std::vector<PurePursuit::hermite_point> path, double radius, MotionController &motion, double res, directionType dir)
+```
+
 ## Mecanum Drive
 
 ## Odometry
