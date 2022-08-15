@@ -30,7 +30,7 @@ Before you're able to start coding, VEXcode needs to know about the new files. T
 ./fix_v5code.sh
 ```
 
-The project still needs build information. This kept in a file called "makefile". Open it as a text document, and add the following lines at the end of the section "# location of the project source cpp and c files":
+The project still needs build information. This is kept in a file called "makefile". Open it as a text document, and add the following lines at the end of the section "# location of the project source cpp and c files":
 ```
 SRC_C += $(wildcard core/src/*.cpp)
 SRC_C += $(wildcard core/src/*.c)
