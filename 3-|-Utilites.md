@@ -8,6 +8,6 @@
 
 ## Pure Pursuit
 
-## GenericAuto
+## Generic Auto
 
 ## Auto Chooser
