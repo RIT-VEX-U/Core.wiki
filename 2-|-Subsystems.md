@@ -1,4 +1,4 @@
-## Tank Drive
+# Tank Drive
 [header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/tank_drive.h) | [source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/tank_drive.cpp) 
 
 This is the most common and simplest style of robot drivetrain. It uses 2 sets of motors (left and right), and uses a method called skid-steering for turning. This class handles both the operator control and autonomous control of the drivetrain.
@@ -78,10 +78,68 @@ while ( drive_system.drive_to_point(12, 12, drive_motion_controller, directionTy
 }
 ```
 
-## Mecanum Drive
+# Mecanum Drive
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/mecanum_drive.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/mecanum_drive.cpp)
 
-## Odometry
+Mecanum is a holonomic drivetrain, meaning it allows the robot to drive and turn like a tank, but also strafe left or right depending on the rotation of each individual wheel. The mecanum wheel has rollers angled at 45 degrees, so using this drivetrain increases maneuverability at the cost of traction.
 
-## Lift
+_This section is paused until MecanumDrive can be brought up to date._
 
-## Custom Encoders
+# Odometry
+Base ([Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/odometry/odometry_base.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/odometry/odometry_base.cpp))  
+OdometryTank ([Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/odometry/odometry_tank.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/odometry/odometry_tank.cpp))
+
+Odometry is the system of finding a robot's location in space by tracking where it's been in the past using sensors. As of now, all the odometry modules use encoders on the drive wheels and an optional (but recommended) IMU for this.
+
+The OdometryTank object can use two different methods of gathering drive data: either by using encoders built-in to the drive motors, or using something called "dead wheels", where two non-driven wheels are free to spin with encoders attached. The dead wheel approach is preferable, since it is less susceptible to error due to slippage.
+
+#### Object Creation
+```C++
+OdometryTank odometry(left_motor_group, right_motor_group, robot_config, &imu);
+// OR
+OdometryTank odometry(left_encoder, right_encoder, robot_config, &imu);
+```
+
+#### Usage
+
+Odometry is a "start and forget" subsystem, which means once it's created and configured, it will constantly run in the background and track the robot's X, Y and rotation coordinates.
+
+See [Robot Tuning](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#odometry) for setup and tuning instructions.
+
+<u>_Position Control_</u> (`get_position()`, `set_position()` and `get_speed()`) - Get the robot's position on the field in X (right=positive), Y (forward=positive), and rotation (forward=90 degrees, counterclockwise is positive). You can set the current position to the default (x=0, y=0, rot=90) with empty parameters, or input a custom position for autonomous programs. The get_speed() function returns the speed of the robot, comparing to the last update.
+
+<u>_Task Control_</u> (`update()` and `end_async()`) - Controls the synchronous aspect of the subsystem. If the subsystem was started without a background task (by appending "false" to the constructor parameters), or if `end_async()` was called, the background task will exit and `update()` must be called periodically for the robot to continue tracking it's position.
+
+<u>_Mathematical Functions_</u> (`pos_diff()`, `rot_diff()` and `smallest_angle()`) - These are static functions, and thus must be called `OdometryBase::function_name()`. With them you can easily get the position difference between two points (always positive), the rotation difference between two positions (positive if pos2 > pos1), and the smallest difference between two angles (always between -180 and +180).
+
+<u>_Method Signatures_</u>
+```C++
+// Position Control
+position_t get_position(void);
+void set_position(const position_t &newpos=zero_pos);
+double get_speed();
+
+// Task Control
+position_t update();
+void end_async();
+
+// Mathematical Functions
+static double pos_diff(position_t pos1, position_t pos2);
+static double rot_diff(position_t &pos1, position_t &pos2);
+static double smallest_angle(double start_deg, double end_deg);
+```
+
+<u>_Usage Examples_</u>
+```C++
+position_t pos1 = {.x=0, .y=0, .rot=90};
+position_t pos2 = odometry.get_position();
+odometry.set_position( {.x=12, .y=24, .rot=0} );
+
+double distance = OdometryBase::pos_diff(pos1, pos2);
+double rotation = OdometryBase::rot_diff(pos1, pos2);
+double angle = OdometryBase::smallest_angle(pos1.rot, rotation);
+```
+
+# Lift
+
+# Custom Encoders
