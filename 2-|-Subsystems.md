@@ -141,5 +141,43 @@ double angle = OdometryBase::smallest_angle(pos1.rot, rotation);
 ```
 
 # Lift
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/lift.h)
+
+The Lift class generalizes the control of various different types of lifts (4bar + variants, linear) for both autonomous and operator control. The lift and its feedback loops operate asynchronously, and depending on what mode it's in, will fight gravity and change in position.
+
+This class is a template, and must be created in reference to a map of set position labels and encoder values
+
+#### Object Creation
+```C++
+// HEADER
+enum LiftPosition {DOWN, LOW, DRIVING, UP};
+extern std::map<LiftPosition, double> lift_map;
+extern Lift<LiftPosition> lift_system;
+
+// SOURCE
+map<LiftPosition, double> lift_map {
+  {DOWN, 0},
+  {LOW, 0.4},
+  {DRIVING, 0.6},
+  {UP, 1.9}
+};
+
+Lift<LiftPosition> lift_system(lift_motors, lift_cfg, lift_map);
+```
+#### Usage
+
+There are a few handy initialization methods for Lift. This includes `set_sensor_function()`, `set_sensor_reset()`, and `home()`.
+
+`set_sensor_function()` - Allows the lift to use a custom sensor for its position. It accepts a function pointer, and is designed to be compatible with potentiometers and encoders - but any function that returns a double can be used.
+
+`set_sensor_reset()` - A custom hook that defines a homing switch. During homing, if this function returns true, the sensor position will be reset to 0. Designed to be used with a limit switch - but any function that returns a bool (true when "homed") can be used.
+
+`home()` - This function will slowly bring the lift down to it's zero position until either the function set by `set_sensor_reset()` returns true, or the lift motors draw a certain amount of current. After which the lift is "homed" and the sensor value is reset to 0. This function _is blocking_, but can be run inside a task as long as no other lift-related functions are called.
+
+#### Opcontrol
+
+_<u>Position Control</u>_ (`control_continuous()`, `control_manual()` and `control_setpoints()`) - Directly control the movement of the lift with the remote. With `control_continuous()`, holding the 'up' button will move the lift up at a specified speed, and 'down' will do the same (with dampening because of gravity), and when let go, the lift will hold its last position. `control_manual()` does the same, but has no holding force when the buttons are let go. `control_setpoints()` allows the driver to cycle through the set positions with the up and down buttons.
+
+#### Autonomous
 
 # Custom Encoders
