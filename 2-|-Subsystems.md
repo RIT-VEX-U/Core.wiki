@@ -170,20 +170,101 @@ There are a few handy initialization methods for Lift. This includes `set_sensor
 
 `set_sensor_function()` - Allows the lift to use a custom sensor for its position. It accepts a function pointer, and is designed to be compatible with potentiometers and encoders - but any function that returns a double can be used.
 
-`set_sensor_reset()` - A custom hook that defines a homing switch. During homing, if this function returns true, the sensor position will be reset to 0. Designed to be used with a limit switch - but any function that returns a bool (true when "homed") can be used.
+`set_sensor_reset()` - A custom hook for resetting a custom sensor. During homing, this will be called to externally reset the custom sensor defined in set_sensor_function.
 
-`home()` - This function will slowly bring the lift down to it's zero position until either the function set by `set_sensor_reset()` returns true, or the lift motors draw a certain amount of current. After which the lift is "homed" and the sensor value is reset to 0. This function _is blocking_, but can be run inside a task as long as no other lift-related functions are called.
+`home()` - This function will slowly bring the lift down to it's zero position until either the (optional) limit switch has been pressed, or the lift motors draw a certain amount of current. After which the lift is "homed" and the sensor value is reset to 0. This function _is blocking_, but can be run inside a task as long as no other lift-related functions are called.
+
+_<u>Method Signatures</u>_
+```C++
+void set_sensor_function(double (*fn_ptr) (void));
+void set_sensor_reset(void (*fn_ptr) (void));
+void home();
+```
+_<u>Usage Example</u>_
+```C++
+// During init
+lift_system.set_sensor_function([](){  return my_encoder.rotation(rotationUnits::rev); });
+lift_system.set_sensor_reset(my_encoder.resetRotation);
+lift_system.home();
+```
 
 #### Opcontrol
 
 Directly control the movement of the lift with the remote. 
 
-`control_continuous()` - Holding the 'up' button will move the lift up at a specified speed, and 'down' will do the same (with dampening because of gravity), and when let go, the lift will hold its last position. 
+`control_continuous()` - Holding the 'up' button will move the lift up at a specified speed, and 'down' will do the same (with dampening because of gravity), and when let go, the lift will hold its last position.
 
-`control_manual()` - Does the same, but has no holding force when the buttons are let go. 
+`control_manual()` - Does the same, but has no holding force when the buttons are let go.
 
 `control_setpoints()` - Allows the driver to cycle through the set positions with the up and down buttons.
 
+_<u>Method Signatures</u>_
+```C++
+void control_continuous(bool up_ctrl, bool down_ctrl);
+void control_manual(bool up_btn, bool down_btn, int volt_up, int volt_down);
+void control_setpoints(bool up_step, bool down_step, vector<T> pos_list);
+```
+_<u>Usage Example</u>_
+```C++
+bool up_btn = controller.ButtonUp.pressing(), down_btn = controller.ButtonDown.pressing();
+
+lift_system.control_continuous(up_btn, down_btn);
+// OR
+lift_system.control_manual(up_btn, down_btn, 12, 3);
+// OR
+static std::vector<LiftPosition> positions = {DOWN, LOW, UP};
+lift_system.control_setpoints(up_btn, down_btn, positions);
+```
+
 #### Autonomous
+
+Autonomously move the lift to set positions. All movement functions are non-blocking, and return true when the movement has finished.
+
+`set_position()` - Move the lift to one of the setpoints predefined in the setpoint map
+
+`set_setpoint()` - Move the lift to an arbitrary sensor value
+
+_<u>Method Signatures</u>_
+```C++
+bool set_position(T pos);
+bool set_setpoint(double val);
+```
+_<u>Usage Example</u>_
+```C++
+// During autonomous
+GenericAuto a1;
+a1.add([](){ return lift_system.set_position(UP); }); // defined in LiftPosition
+a1.add([](){ return lift_system.set_setpoint(0.2); }); // in encoder units
+a1.run();
+```
+
+#### Task Control
+
+The Lift PID runs in the background. Whenever an Opcontrol movement takes place, the PID is temporarily disabled by the program and restarted when the lift needs to hold its position, or an autonomous function is called. This can be manipulated outside the class if needed.
+
+`get_async()` - Gets whether or not the background PID is enabled
+
+`set_async()` - Temporarily disable or enable the background holding PID
+
+`hold()` - The PID function call itself. This is run periodically in the background task and is required to run the control loop.
+
+_<u>Method Signatures</u>_
+```C++
+bool get_async();
+void set_async(bool val);
+void hold();
+```
+_<u>Usage Example</u>_
+```C++
+// Switching from automatic holding to manual holding
+if( lift_system.get_async() == true )
+    lift_system.set_async(false);
+
+while(true)
+{
+    lift_system.hold();
+    vexDelay(50);
+}
+```
 
 # Custom Encoders
