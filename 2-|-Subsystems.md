@@ -145,7 +145,7 @@ double angle = OdometryBase::smallest_angle(pos1.rot, rotation);
 
 The Lift class generalizes the control of various different types of lifts (4bar + variants, linear) for both autonomous and operator control. The lift and its feedback loops operate asynchronously, and depending on what mode it's in, will fight gravity and change in position.
 
-This class is a template, and must be created in reference to a map of set position labels and encoder values
+This class is a template, and must be created in reference to a map of set position labels and encoder values. For information on tuning, see [Robot Tuning](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#lift).
 
 #### Object Creation
 ```C++
@@ -268,3 +268,17 @@ while(true)
 ```
 
 # Custom Encoders
+
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/custom_encoder.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/custom_encoder.cpp)
+
+Many times VEXU teams will swap out the default VEX encoders for custom, higher resolution encoders. Because of the resolution change, a compatibility layer was needed, and so we created CustomEncoder as a wrapper class around vex::encoder.
+
+#### Object Creation
+```C++
+// Creates an encoder on Ports A and B, with 2048 ticks per revolution.
+CustomEncoder my_encoder(Brain.ThreeWirePort.A, 2048);
+```
+
+#### Usage
+
+Follow [the VEX API documentation](https://api.vexcode.cloud/v5/class/classvex_1_1encoder?member=classvex_1_1encoder_1a7e8d0270e36e40e21969f89287a04640), as all the methods are the same.
