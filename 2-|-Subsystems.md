@@ -164,7 +164,7 @@ map<LiftPosition, double> lift_map {
 
 Lift<LiftPosition> lift_system(lift_motors, lift_cfg, lift_map);
 ```
-#### Usage
+#### Initialization
 
 There are a few handy initialization methods for Lift. This includes `set_sensor_function()`, `set_sensor_reset()`, and `home()`.
 
@@ -176,7 +176,13 @@ There are a few handy initialization methods for Lift. This includes `set_sensor
 
 #### Opcontrol
 
-_<u>Position Control</u>_ (`control_continuous()`, `control_manual()` and `control_setpoints()`) - Directly control the movement of the lift with the remote. With `control_continuous()`, holding the 'up' button will move the lift up at a specified speed, and 'down' will do the same (with dampening because of gravity), and when let go, the lift will hold its last position. `control_manual()` does the same, but has no holding force when the buttons are let go. `control_setpoints()` allows the driver to cycle through the set positions with the up and down buttons.
+Directly control the movement of the lift with the remote. 
+
+`control_continuous()` - Holding the 'up' button will move the lift up at a specified speed, and 'down' will do the same (with dampening because of gravity), and when let go, the lift will hold its last position. 
+
+`control_manual()` - Does the same, but has no holding force when the buttons are let go. 
+
+`control_setpoints()` - Allows the driver to cycle through the set positions with the up and down buttons.
 
 #### Autonomous
 
