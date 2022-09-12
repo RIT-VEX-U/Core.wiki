@@ -1,3 +1,43 @@
+# Robot Config Prerequisite
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/robot_specs.h)
+
+The drivetrain and odometry classes need a set of configurations in order to function. This struct holds all the tunings required for these subsystems, and allows them to be passed around easily in one package. This also allows for one central location where the programmer can do all drive-related tuning.
+
+#### Configuration Example
+```C++
+// src/robot-config.cpp
+robot_specs_t robot_config = {
+  .robot_radius = 12, // inches
+  .odom_wheel_diam = 2.84, // inches
+  .odom_gear_ratio = 1.03, // inches
+  .dist_between_wheels = 9.18, // inches
+  .drive_correction_cutoff = 12, //inches
+  .drive_pid = (PID::pid_config_t) 
+  {
+    .p = .1,
+    .i = .001,
+    .d = .008,
+    .f = 0,
+    .k = .05,
+    .deadband = 0.3,
+    .on_target_time = 0
+  },
+  .turn_pid = (PID::pid_config_t)
+  {
+    .p = 0.025,
+    .i = 0.01,
+    .d = 0.0015,
+    .f = 0,
+    .deadband = 5,
+    .on_target_time = 0.1
+  },
+  .correction_pid = (PID::pid_config_t)
+  {
+    .p = .01,
+  }
+};
+```
+
 # Tank Drive
 [header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/tank_drive.h) | [source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/tank_drive.cpp) 
 
