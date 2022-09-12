@@ -88,34 +88,31 @@ bool turn_to_heading(double heading_deg, double speed);
 bool pure_pursuit(std::vector<PurePursuit::hermite_point> path, double radius, double speed, double res, directionType dir=fwd);
 ```
 
+All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [GenericAuto Class](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#generic-auto) (or the under development ACS system). For testing purposes, you can call them in a loop.
+
 <u>_Usage Examples_</u>
 ```C++
-drive_system.drive_forward(12, 0.8, 1.0, directionType::fwd);
-drive_system.turn_degrees(90, 1.0);
-drive_system.drive_to_point(24, 48, 0.7, 1.0, directionType::fwd);
-drive_system.turn_to_heading(180, 1.0);
+// (delay required for PID loop to function)
+while ( drive_system.drive_forward(12, 0.8, 1.0, directionType::fwd) == false ) { vexDelay(50); }
+while ( drive_system.turn_to_heading(180, 1.0) == false ) { vexDelay(50); }
+while ( drive_system.drive_to_point(12, 12, 0.8, 1.0, directionType::fwd) == false ) { vexDelay(50); }
+while ( drive_system.turn_to_heading(180, 1.0) == false ) { vexDelay(50); }
+
+// OR
 
 std::vector<PurePursuit::hermite_point> path = {
     {.x=0, .y=0, .dir=deg2rad(90), .mag=12},
     {.x=24, .y=24, .dir=deg2rad(90), .mag=12}
 };
-drive_system.pure_pursuit(path, 12, 0.8, 20, directionType::fwd)
-```
-
-All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [GenericAuto Class](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#generic-auto) (or the under development ACS system). For testing purposes, you can call them in a loop.
-
-<u>_Usage Examples_</u>
-```C++
+// Add each "command" to the queue
 GenericAuto auto1;
+auto1.add([](){ return drive_system.drive_forward(12, 0.8, 1.0, directionType::fwd); });
+auto1.add([](){ return drive_system.turn_degrees(90, 1.0); });
 auto1.add([](){ return drive_system.drive_to_point(12, 12, 0.8, 1.0, directionType::fwd); });
+auto1.add([](){ return drive_system.turn_to_heading(180, 1.0); });
+auto1.add([](){ return drive_system.pure_pursuit(path, 12, 0.8, 20, directionType::fwd); });
+// Run each command in order
 auto1.run();
-
-// OR
-
-while ( drive_system.drive_to_point(12, 12, 0.8, 1.0, directionType::fwd) == false )
-{
-    vexDelay(50); // Required delay for PID loop to function
-}
 ```
 
 # Mecanum Drive
