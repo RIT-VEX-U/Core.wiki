@@ -41,25 +41,25 @@ In order to use any of these, TankDrive requires a tuned Odometry object when in
 
 <u>_Method Signatures_</u>
 ```C++
-bool drive_forward(double inches, MotionController &motion, directionType dir);
-bool turn_degrees(double degrees, MotionController &motion);
-bool drive_to_point(double x, double y, MotionController &motion, vex::directionType direction=vex::directionType::fwd);
-bool turn_to_heading(double heading_deg, MotionController &motion);
-bool pure_pursuit(std::vector<PurePursuit::hermite_point> path, double radius, MotionController &motion, double res, directionType dir=fwd);
+bool drive_forward(double inches, double speed, double correction, directionType dir);
+bool turn_degrees(double degrees, double percent_speed);
+bool drive_to_point(double x, double y, double speed, double correction_speed, vex::directionType direction=vex::directionType::fwd);
+bool turn_to_heading(double heading_deg, double speed);
+bool pure_pursuit(std::vector<PurePursuit::hermite_point> path, double radius, double speed, double res, directionType dir=fwd);
 ```
 
 <u>_Usage Examples_</u>
 ```C++
-drive_system.drive_forward(12, drive_motion_controller, directionType::fwd);
-drive_system.turn_degrees(90, turn_motion_controller);
-drive_system.drive_to_point(24, 48, drive_motion_controller, directionType::fwd);
-drive_system.turn_to_heading(180, turn_motion_controller);
+drive_system.drive_forward(12, 0.8, 1.0, directionType::fwd);
+drive_system.turn_degrees(90, 1.0);
+drive_system.drive_to_point(24, 48, 0.7, 1.0, directionType::fwd);
+drive_system.turn_to_heading(180, 1.0);
 
 std::vector<PurePursuit::hermite_point> path = {
     {.x=0, .y=0, .dir=deg2rad(90), .mag=12},
     {.x=24, .y=24, .dir=deg2rad(90), .mag=12}
 };
-drive_system.pure_pursuit(path, 12, drive_motion_controller, 20, directionType::fwd)
+drive_system.pure_pursuit(path, 12, 0.8, 20, directionType::fwd)
 ```
 
 All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [GenericAuto Class](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#generic-auto) (or the under development ACS system). For testing purposes, you can call them in a loop.
@@ -67,12 +67,12 @@ All of the functions run asynchronously, meaning when called it will immediately
 <u>_Usage Examples_</u>
 ```C++
 GenericAuto auto1;
-auto1.add([](){ return drive_system.drive_to_point(12, 12, drive_motion_controller, directionType::fwd); });
+auto1.add([](){ return drive_system.drive_to_point(12, 12, 0.8, 1.0, directionType::fwd); });
 auto1.run();
 
 // OR
 
-while ( drive_system.drive_to_point(12, 12, drive_motion_controller, directionType::fwd) == false )
+while ( drive_system.drive_to_point(12, 12, 0.8, 1.0, directionType::fwd) == false )
 {
     vexDelay(50); // Required delay for PID loop to function
 }
