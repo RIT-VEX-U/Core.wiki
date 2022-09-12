@@ -13,7 +13,7 @@ Vector my_vec_cart(my_point); // (x,y) representation
 
 #### Usage
 
-_<u>Conversions</u>_ (`get_x()`, `get_y()`, `get_dir()`, `get_mag()`) - Allows the user to convert out to vector components in either cartesian coordinates or polar coordinates.
+_<u>Conversions</u>_ (`get_x()`, `get_y()`, `get_dir()`, `get_mag()`, `point()`) - Allows the user to convert out to vector components in either cartesian coordinates or polar coordinates, or straight to a cartesian point.
 
 _<u>Math Operations</u>_ (`+`, `-`, `*`, `normalize()`) - Vector objects can directly be added, subtracted or multiplied (by a scalar) as if the were primitive types. Normalize will turn the vector into a 'unit vector' by scaling the magnitude down to 1.0.
 
@@ -25,12 +25,19 @@ double get_dir();
 double get_mag();
 double get_x();
 double get_y();
-Vector normalize();
 Vector::point_t point();
+Vector normalize();
+Vector operator*(const double &x);
+Vector operator+(const Vector &other);
+Vector operator-(const Vector &other);
 ```
 _<u>Usage Example</u>_
 ```C++
-
+Vector new_vec = my_vec_cart + my_vec_polar;
+Vector scaled_vec = new_vec * 5;
+Vector unit_vec = new_vec.normalize();
+double x=scaled_vec.get_x(), y=scaled_vec.get_y();
+point_t p = scaled_vec.point();
 ```
 ## PID
 
