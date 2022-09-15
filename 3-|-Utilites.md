@@ -66,6 +66,18 @@ _<u>Movement Initialization</u>_ (`reset()`, `set_target()`, `set_limits()`) - T
 
 _<u>Calculations</u>_ (`update()`, `get()`, `is_on_target()`) - While running, `update()` should be called periodically with a delay. This updates the the PID loop with a new sensor value and performs a new calculation. After that, `get()` will return the calculation result. When the PID loop has finished it's movement, `is_on_target()` will return true. This happens when calculation output has been within +/- deadband of the target for a certain amount of time.
 
+_<u>Method Headers</u>_
+```C++
+void reset();
+void set_target(double target);
+void set_limits(double lower, double upper);
+void update(double sensorVal);
+double get();
+double get_target();
+double get_error();
+bool is_on_target();
+```
+
 _<u>Usage Example</u>_
 ```C++
 my_pid.reset();
