@@ -1,4 +1,4 @@
-## Vector2D
+# Vector2D
 [Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/vector.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/vector.cpp)
 
 This is an object representation of a 2-dimensional vector. It offers easy vector math and transformation between cartesian and polar coordinates.
@@ -39,7 +39,7 @@ Vector unit_vec = new_vec.normalize();
 double x=scaled_vec.get_x(), y=scaled_vec.get_y();
 point_t p = scaled_vec.point();
 ```
-## PID
+# PID
 [Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/pid.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/pid.cpp)
 
 PID is a method of closed-loop control, where the goal is to bring a variable to a target as fast as possible, without overshoot or undershoot. It can be used in robots for autonomous driving, lift control, and general subsystem automation; basically anywhere a sensor is used to control a motor.
@@ -97,12 +97,12 @@ while(true)
 }
 ```
 
-## FeedForward
+# FeedForward
 
-## Motion Profiles
+# Motion Profiles
 
-## Pure Pursuit
+# Pure Pursuit
 
-## Generic Auto
+# Generic Auto
 
-## Auto Chooser
+# Auto Chooser
