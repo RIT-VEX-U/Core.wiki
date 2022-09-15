@@ -40,6 +40,50 @@ double x=scaled_vec.get_x(), y=scaled_vec.get_y();
 point_t p = scaled_vec.point();
 ```
 ## PID
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/pid.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/pid.cpp)
+
+PID is a method of closed-loop control, where the goal is to bring a variable to a target as fast as possible, without overshoot or undershoot. It can be used in robots for autonomous driving, lift control, and general subsystem automation; basically anywhere a sensor is used to control a motor.
+
+_<u>Mathematic Expression</u>_   
+PID stands for Proportional, Integral, and Derivative, and is defined as the following:
+
+`Output = kP*error + kI*Integral[error] + kD*Derivative[error]`
+
+where `error=sensor-target`, and `kP`, `kI` and `kD` must be tuned by the programmer. See [Robot Tuning | PID](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#pid-only) for information on tuning a PID loop.
+
+#### Object Creation
+```C++
+pid_config_t my_pid_cfg = {
+    .p=0.1,
+    .i=0,
+    .d=0.05
+};
+PID my_pid(my_pid_cfg);
+```
+
+#### Usage
+_<u>Movement Initialization</u>_ (`reset()`, `set_target()`, `set_limits()`) - These functions are called once before the start of a movement. `reset()` will restart the internal timer and accumulated integral, while `set_target()` and `set_limits()` define where the movement will end and define the upper and lower clamp boundaries, respectively.
+
+_<u>Calculations</u>_ (`update()`, `get()`, `is_on_target()`) - While running, `update()` should be called periodically with a delay. This updates the the PID loop with a new sensor value and performs a new calculation. After that, `get()` will return the calculation result. When the PID loop has finished it's movement, `is_on_target()` will return true. This happens when calculation output has been within +/- deadband of the target for a certain amount of time.
+
+_<u>Usage Example</u>_
+```C++
+my_pid.reset();
+my_pid.set_target(5);
+my_pid.set_limits(-1.0, 1.0);
+
+while(true)
+{
+    my_pid.update(my_sensor.get());
+    motor.spin(my_pid.get());
+
+    if(my_pid.is_on_target())
+    {
+        break;
+    }
+    vexDelay(50); // delay MUST exist for integral to work!
+}
+```
 
 ## FeedForward
 
