@@ -202,7 +202,100 @@ do
 ```
 
 # Pure Pursuit
+_[Note - this class is still under development and is subject to change.]_  
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/pure_pursuit.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/pure_pursuit.cpp)
+
+Pure Pursuit is a method of autonomous robot driving, that allows the robot to autonomously drive through a set of waypoints without stopping and turning.  
+![image](https://user-images.githubusercontent.com/12285261/190701261-e064c3a7-db6f-43ca-95b9-380d1a95a87c.png)  
+This is accomplished by taking a list of points (x,y), connecting them, and then choosing a "lookahead point" along the lines that the robot will attempt to follow. This will inherently cause the robot to smooth out the point map, and follow without sudden changes in direction.
+
+The pure pursuit class also has the ability to generate what's called a Hermite curve. A list of "Hermite points" (which includes x, y, direction and magnitude each) is used to generate a curve the robot can follow. This is best paired with visualization software, since it's difficult to guess the direction and magnitude.
+
+So far pure pursuit has only been implemented in the TankDrive class. We are planning to make it more object-oriented friendly in the future.
+
+#### Usage
+
+_<u>Function Headers</u>_
+```C++
+// core/include/utils/pure_pursuit.h
+std::vector<Vector::point_t> line_circle_intersections(Vector::point_t center, double r, Vector::point_t point1, Vector::point_t point2);
+Vector::point_t get_lookahead(std::vector<Vector::point_t> path, Vector::point_t robot_loc, double radius);
+std::vector<Vector::point_t> inject_path(std::vector<Vector::point_t> path, double spacing);
+std::vector<Vector::point_t> smooth_path(std::vector<Vector::point_t> path, double weight_data, double weight_smooth, double tolerance);
+std::vector<Vector::point_t> smooth_path_cubic(std::vector<Vector::point_t> path, double res);
+std::vector<Vector::point_t> smooth_path_hermite(std::vector<hermite_point> path, double step);
+```
+_<u>Usage Example</u>_  
+See [Subsystems | Tank Drive - Autonomous](https://github.com/RIT-VEX-U/Core/wiki/2-%7C-Subsystems#autonomous)
+
 
 # Generic Auto
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/generic_auto.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/generic_auto.cpp)
+
+Autonomous programs at RIT are generally programmed via state machines, which in the past were set up manually for every program ([See example - if you dare](https://github.com/RIT-VEX-U/2019-2020-BIG/blob/master/src/autonomous.cpp#L109)). GenericAuto aimed to fix this by making state definitions easier, with a single `add()` method. Once the states are defined, a single `run()` method will run through all the states, start to end.
+
+#### Object Creation
+```C++
+GenericAuto my_auto;
+```
+#### Usage
+GenericAuto acts like a queue of states. The `add()` methods will tack another state onto the end of queue, and `run()` will execute each state, first-in-first-out. Each `add()` method inputs a function pointer that has 0 parameters and returns a boolean. The return value is a signal that the state has completed and is ready to move on to the next state (when `true`).
+
+_<u>State Definition</u>_ (`add()`, `add_async()`, `add_delay()`) - The normal `add()` method will add a state that will block execution of the next state until it has returned true. `add_async()` will add a state that runs in a background task and immediately execute the next state. `add_delay()` simply waits until a certain amount of time has passed before moving on to the next state.
+
+_<u>Auto Execution</u>_ (`run()`) - After all the states have been added, `run()` must be called to actually run the autonomous program. The method accepts a boolean `blocking`, which when `true`, will halt the program until all the states have been executed. When `false`, `run()` will run the current state in the list and return, and expects the programmer to call `run()` again in a loop until it returns `true` (indicating it's finished)
+
+_<u>Method Headers</u>_
+```C++
+typedef std::function<bool(void)> state_ptr;
+void add(state_ptr);
+void add_async(state_ptr);
+void add_delay(int ms);
+bool run(bool blocking);
+```
+_<u>Usage Example</u>_
+```C++
+// Lambda return function pointers and have the form "[capture group](parameters){executed code}"
+my_auto.add( [](){ return drive_system.drive_to_point(12, 24, 0.8, 1, directionType::fwd); } );
+my_auto.add_async( [](){ return lift.set_position(UP); } );
+my_auto.add_delay( 1000 );
+my_auto.add( [](){ return drive_system.turn_to_heading(90, 1.0); } );
+my_auto.run(true);
+```
 
 # Auto Chooser
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/auto_chooser.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/auto_chooser.cpp)
+
+During a season, we usually code between 4 and 6 autonomous programs. Most teams will change their entire robot program as a way of choosing autonomi, but this may cause issues if you have an emergency patch to upload during a competition. This class was built as a way of using the robot screen to list autonomous programs, and the touchscreen to select them.
+
+![PXL_20220320_183232246](https://user-images.githubusercontent.com/12285261/190712136-92be7a95-1a38-4a43-8736-2555994b5ba4.jpg)
+
+#### Object Creation
+```C++
+AutoChooser my_autochooser(Brain);
+```
+
+#### Usage
+
+There are two steps to set up the autonomous chooser: adding the options, and getting the chosen option. After items are added, they will appear on the Brain's screen in orange. Selecting an option will turn it white.
+
+Note - Input the options in `src/robot-config.cpp:vexCodeInit()` - this is run when the robot starts up and before autonomous is run. Check for the chosen option right before autonomous is run.
+
+_<u>Method Headers</u>_
+```C++
+void add(std::string name);
+std::string get_choice();
+```
+_<u>Usage Example</u>_
+```C++
+// Setup
+my_autochooser.add("Do Thing 1");
+my_autochooser.add("Do Thing 2");
+
+// Getting Input
+std::string choice = my_autochooser.get_choice();
+if( choice == "Do Thing 1")
+    thing_1_auto.run(true);
+else if( choice == "Do Thing 2")
+    thing_2_auto.run(true);
+```
