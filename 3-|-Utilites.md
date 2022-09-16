@@ -98,7 +98,43 @@ while(true)
 ```
 
 # FeedForward
+_[Note - this class is still under development and is subject to change.]_  
+[Header](https://github.com/RIT-VEX-U/2021-2022-BIG/blob/motion_profile_dev/core/include/utils/feedforward.h)
 
+Feed Forward is a method of open loop control. It uses characteristics of the robot to predict an output from a target without needing a sensor. It is often used alongside a PID loop for finer control over a movement, and helps with preventing under/overshoot.
+
+_<u>Mathematic Expression</u>_  
+`output = (kS * sgn(V)) + (kV * V) + (kA * A) + kG`
+
+kS - Constant accounting for Static Friction - the minimum voltage required to get the motor moving  
+kV - Velocity Constant - The voltage required to sustain a velocity 'V'  
+kA - Acceleration Constant - The voltage required to accelerate by 'A'  
+kG - Gravity Constant - (OPTIONAL) The voltage required to counteract gravity (in Lifts and Arms)
+V - The movement's desired velocity  
+A - The movement's desired acceleration
+
+#### Object Creation
+```C++
+FeedForward::ff_config_t my_ff_cfg = {
+    .kS = 0.04,
+    .kV = 0.5,
+    .kA = 0.1
+};
+FeedForward my_ff(my_ff_cfg);
+```
+
+#### Usage
+A feedforward should almost never be used alone, so this example is only for demonstrating the class.
+
+_<u>Method Headers</u>_
+```C++
+double calculate(double v, double a);
+```
+_<u>Usage Example</u>_
+```C++
+double vel = 5, accel = 2;
+motor.spin(my_ff.calculate(vel, accel));
+```
 # Motion Profiles
 
 # Pure Pursuit
