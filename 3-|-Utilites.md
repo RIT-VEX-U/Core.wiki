@@ -150,7 +150,56 @@ Implemented here is a Trapezoid profile, in which the name references the veloci
 The above graph is generated from a start position, end position, maximum velocity and maximum acceleration. The TrapezoidProfile class is what handles these calculations.
 
 #### Motion Controller
-The MotionController class is what the programmer will use to implement a motion profile. It will generate the path with the TrapezoidProfile class, and then feed the control loops to generate a motor output. At any point during the movement, it will poll the profile for 
+The MotionController class is what the programmer will use to implement a motion profile. It will generate the path with the TrapezoidProfile class, and then feed the control loops to generate a motor output. At any point during the movement, it will poll the profile for a position, velocity and acceleration, which is fed into the control loop as follows:
+```C++
+pid.set_target(motion.pos);
+ff.calculate(motion.vel, motion.accel);
+```
+and the output is generated with this:
+```C++
+output = PID_out + FeedForward_out;
+```
+
+#### Object Creation
+```C++
+double max_vel = 5, accel = 2;
+pid_config_t my_pid_cfg = {
+    .p = .2,
+    .i = .03,
+    .d = .08
+};
+ff_config_t my_ff_cfg = {
+    .kS = 0.01,
+    .kV = 0.2,
+    .kA = 0.04
+};
+MotionController my_motion(max_vel, accel, my_pid_cfg, my_ff_cfg);
+```
+
+#### Usage
+
+Subsystems that use motion profiles will generally accept them as parameters (such as `drive_to_point()`). Avoid sharing motion profiles between subsystems and *never* use the same profile twice at the same time. For tuning instructions, see [Robot Tuning - Motion Profiles](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#motion-profile)
+
+_<u>Method Headers</u>_
+```C++
+void MotionController::init(double start_pt, double end_pt);
+double MotionController::update(double sensor_val);
+bool MotionController::is_on_target();
+```
+_<u>Usage Example</u>_
+```C++
+// Driving subsystem example
+while( drive_system.drive_forward(12, my_motion, directionType::fwd) == false ) { vexDelay(50); }
+
+// Custom use - sensor + motor
+my_motion.init( my_sensor.get(), 50 );
+do
+{
+    double out = my_motion.update( my_sensor.get() );
+    motor.spin(out);
+    vexDelay(50);
+} while ( my_motion.is_on_target() == false );
+```
 
 # Pure Pursuit
 
