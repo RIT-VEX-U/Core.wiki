@@ -136,6 +136,21 @@ double vel = 5, accel = 2;
 motor.spin(my_ff.calculate(vel, accel));
 ```
 # Motion Profiles
+_[Note - this class is still under development and is subject to change.]_  
+TrapezoidProfile - [Header](https://github.com/RIT-VEX-U/2021-2022-BIG/blob/motion_profile_dev/core/include/utils/trapezoid_profile.h) | [Source](https://github.com/RIT-VEX-U/2021-2022-BIG/blob/motion_profile_dev/core/src/utils/trapezoid_profile.cpp)  
+MotionController - [Header](https://github.com/RIT-VEX-U/2021-2022-BIG/blob/motion_profile_dev/core/include/utils/motion_controller.h) | [Source](https://github.com/RIT-VEX-U/2021-2022-BIG/blob/motion_profile_dev/core/src/utils/motion_controller.cpp)
+
+There are many different methods of controlling motion via sensors: PID, TBH, Bang-Bang, Dead reckoning, etc. Motion Profiles are a complex and rewarding method, designed to accurate model the physics of a movement and the motor controlling that movement. Given a target, sensor reading, and tuning variables, a motion profile will predict the movement's total time, and position, velocity and acceleration at any point during that time. It will then use a combination Feedforward + PID controller to complete the movement to these specs.
+
+#### Trapezoid Profile
+![image](https://user-images.githubusercontent.com/12285261/190679098-327ac250-ab09-4f34-8016-8d846e78281f.png)
+
+Implemented here is a Trapezoid profile, in which the name references the velocity/time graph for the movement, which looks like a trapezoid. It consists of a period of acceleration, followed by a constant (maximum) velocity, with a final deceleration down to 0. The position/time graph (as the integral of velocity), looks like an S.
+
+The above graph is generated from a start position, end position, maximum velocity and maximum acceleration. The TrapezoidProfile class is what handles these calculations.
+
+#### Motion Controller
+The MotionController class is what the programmer will use to implement a motion profile. It will generate the path with the TrapezoidProfile class, and then feed the control loops to generate a motor output. At any point during the movement, it will poll the profile for 
 
 # Pure Pursuit
 
