@@ -1,6 +1,6 @@
 ## Creating a Project
 
-First you'll need to [install VEXcode Pro V5](https://www.vexrobotics.com/vexcode/install/v5), and [the git terminal](https://git-scm.com/downloads). Make sure VEXcode is the "Pro" version, and not "Blocks and Text". Open it up and create a new project with File->New. 
+First you'll need to [install VEXcode Pro V5](https://www.vexrobotics.com/vexcode/install/v5#:~:text=Download%20VEXcode%20Pro%20V5%20%2D%20v2.0.5), and [the git terminal](https://git-scm.com/downloads). Make sure VEXcode is the "Pro" version, and not "Blocks and Text". Open it up and create a new project with File->New. 
 
 Go to the [GitHub Organization](https://github.com/RIT-VEX-U) and create a new repository. Make sure to initialize it without the readme, license, or gitignore files. Then, follow GitHub's tutorial for [generating a SSH key.](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
