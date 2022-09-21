@@ -1,4 +1,4 @@
-## Odometry
+# Odometry
 Tuning Variables:
 - Encoder PPR (points per rotation)
 - Encoder wheel diameter
@@ -28,14 +28,14 @@ This defines a radius around the robot, and is useful in drive functions that re
 
 Measure the distance from one corner of the robot to the other. Half of this is the robot radius.
 
-## Autonomous Driving
-### PID Only
-### Motion Profile
+# Autonomous Driving
+## PID Only
+## Motion Profile
 
-## Autonomous Turning
-### PID Only
-### Motion Profile
+# Autonomous Turning
+## PID Only
+## Motion Profile
 
-## Lift
+# Lift
 
-## Flywheel
+# Flywheel
