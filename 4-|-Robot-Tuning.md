@@ -20,7 +20,7 @@ This variable determines how far the robot travels per one rotation of the wheel
 The wheelbase is how the robot translates encoder data into a robot rotation relative to the field. It is the distance between the left and right tracking wheel, and uses arclength to calculate heading.  
 1. Set initial wheel base to `1000` in the `robot_spects_t` struct
 2. Place the robot on the field, parallel to a seam in the tile as a starting reference
-3. Reset odometry, and spin the robot 10 times slowly (via the motors to preserve center of rotation), avoiding all linear movement while printing odometry's rotation. Near the end, do final adjustments by hand.
+3. Reset odometry's rotation to 0, and spin the robot counterclockwise 10 times slowly (via the motors to preserve center of rotation), avoiding all linear movement while printing odometry's rotation. Near the end, do final adjustments by hand.
 4. Calculate the wheelbase with `wheelbase = measured_rot * 10 / 36`
 
 #### Robot Radius
