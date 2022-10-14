@@ -319,3 +319,34 @@ CustomEncoder my_encoder(Brain.ThreeWirePort.A, 2048);
 #### Usage
 
 Follow [the VEX API documentation](https://api.vexcode.cloud/v5/class/classvex_1_1encoder?member=classvex_1_1encoder_1a7e8d0270e36e40e21969f89287a04640), as all the methods are the same.
+
+# Flywheel
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/flywheel.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/flywheel.cpp)
+
+#### Object Creation
+There are 4 ways to create a flywheel object, each corresponding to a different control scheme.
+``` C++
+// Creates a Flywheel using PID + Feedforward control
+Flywheel(motor_group &motors, PID::pid_config_t &pid_config, FeedForward::ff_config_t &ff_config, const double ratio);
+// Creates a Flywheel using only Feedforward control
+Flywheel(motor_group &motors, FeedForward::ff_config_t &ff_config, const double ratio);
+// Creates a Flywheel using Take Back Half for control
+Flywheel(motor_group &motors, double tbh_gain, const double ratio);
+// Creates a Flywheel using Bang Bang for control
+Flywheel(motor_group &motors, const double ratio);
+```
+There are two main modes of control for a flywheel - RPM control and Raw control. RPM Control uses the control method specified when creating a Flywheel object to reach and stay at a set point. 
+```C++
+setRPM(desired_rpm);
+```
+Manual control spins the motor at -100% to 100% (-1 to 1). This works by setting the output voltage of the motor.
+```C++
+spin_manual(double speed, directionType dir=fwd);
+```
+Other helpful functions include
+```C++
+double getDesiredRPM(); //returns the RPM that the flywheel is trying to achieve.
+double getRPM();        //returns the measured RPM of the flywheel
+void stopMotors();     //stops the motors
+void stop();           //stops the motors and the background tasks that try to get them to achieve a set speed
+```
