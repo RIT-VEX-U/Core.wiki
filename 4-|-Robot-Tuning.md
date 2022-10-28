@@ -92,6 +92,11 @@ if (dir == directionType::fwd && angle > 90 && angle < 270){
 }else if(dir == directionType::rev && (angle < 90 || angle > 270)){
   sign = -1;
 }
+![infront](https://user-images.githubusercontent.com/44383226/198436105-fc090583-894e-4689-a036-3c85b55cdd66.jpg)
+Target in front.
+![behind](https://user-images.githubusercontent.com/44383226/198436132-986d927c-3ad9-4565-a86e-22ddc24d2673.jpg)
+Target behind us.
+
 ```
 When inside the robot's cutoff radius, report the distance to the point along the robot's forward axis, so we always "reach" the point without having to move sideways. In this diagram `c` is the distance along the robots forward axis.
 
@@ -112,8 +117,9 @@ else
   delta_heading = OdometryBase::smallest_angle(current_pos.rot - 180, heading);
 
 ```
-![correction](https://user-images.githubusercontent.com/44383226/198423529-84ef742f-ea7b-42b2-bf5d-f585c91113bc.png)
+![correction](https://user-images.githubusercontent.com/44383226/198423913-3d440bd6-0ea8-431b-b0a0-3d41b27ec6d4.png)
 
+Finally, we update all the Feedback controllers with these calculated values and take their output values to drive the motors. 
 
 ## PID Only
 ## Motion Profile
