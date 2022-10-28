@@ -38,7 +38,8 @@ Vector2D cur_pos_vec({cur_pos.x , cur_pos.y});
 Vector2D delta_pos_vec(deg2rad(cur_pos.rot), inches);
 Vector2D setpt_vec = cur_pos_vec + delta_pos_vec;
 ```
-![drive_forward](https://user-images.githubusercontent.com/44383226/198423446-7c40d828-5c73-4e72-bf58-ef3f621a2eee.png)
+
+<img src="https://user-images.githubusercontent.com/44383226/198423446-7c40d828-5c73-4e72-bf58-ef3f621a2eee.png" width="50%">
 
 ### drive_to_point
 Drive to point takes the an x and y coordinate of a target and drives to that specified target point. 
