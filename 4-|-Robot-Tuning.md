@@ -95,9 +95,12 @@ if (dir == directionType::fwd && angle > 90 && angle < 270){
 }
 ```
 
-![infront](https://user-images.githubusercontent.com/44383226/198436105-fc090583-894e-4689-a036-3c85b55cdd66.jpg)
+
+
+<img src="https://user-images.githubusercontent.com/44383226/198436105-fc090583-894e-4689-a036-3c85b55cdd66.jpg" width="50%">
 Target in front.
-![behind](https://user-images.githubusercontent.com/44383226/198436132-986d927c-3ad9-4565-a86e-22ddc24d2673.jpg)
+
+<img src="https://user-images.githubusercontent.com/44383226/198436132-986d927c-3ad9-4565-a86e-22ddc24d2673.jpg" width="50%">
 Target behind us.
 
 
