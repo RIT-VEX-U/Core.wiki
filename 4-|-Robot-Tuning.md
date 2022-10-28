@@ -92,12 +92,14 @@ if (dir == directionType::fwd && angle > 90 && angle < 270){
 }else if(dir == directionType::rev && (angle < 90 || angle > 270)){
   sign = -1;
 }
+```
+
 ![infront](https://user-images.githubusercontent.com/44383226/198436105-fc090583-894e-4689-a036-3c85b55cdd66.jpg)
 Target in front.
 ![behind](https://user-images.githubusercontent.com/44383226/198436132-986d927c-3ad9-4565-a86e-22ddc24d2673.jpg)
 Target behind us.
 
-```
+
 When inside the robot's cutoff radius, report the distance to the point along the robot's forward axis, so we always "reach" the point without having to move sideways. In this diagram `c` is the distance along the robots forward axis.
 
 ```
