@@ -125,7 +125,7 @@ else
   delta_heading = OdometryBase::smallest_angle(current_pos.rot - 180, heading);
 
 ```
-![correction](https://user-images.githubusercontent.com/44383226/198423913-3d440bd6-0ea8-431b-b0a0-3d41b27ec6d4.png)
+<img src="https://user-images.githubusercontent.com/44383226/198423913-3d440bd6-0ea8-431b-b0a0-3d41b27ec6d4.png" width="50%">
 
 Finally, we update all the Feedback controllers with these calculated values and take their output values to drive the motors. 
 
