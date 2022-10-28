@@ -95,19 +95,14 @@ if (dir == directionType::fwd && angle > 90 && angle < 270){
 }
 ```
 
+| Target in front | Target behind |
+|-----------------|---------------|
+| ![infront](https://user-images.githubusercontent.com/44383226/198436105-fc090583-894e-4689-a036-3c85b55cdd66.jpg) | ![infront](https://user-images.githubusercontent.com/44383226/198436132-986d927c-3ad9-4565-a86e-22ddc24d2673.jpg) |
 
-
-<img src="https://user-images.githubusercontent.com/44383226/198436105-fc090583-894e-4689-a036-3c85b55cdd66.jpg" width="50%">
-
-Target in front.
-
-<img src="https://user-images.githubusercontent.com/44383226/198436132-986d927c-3ad9-4565-a86e-22ddc24d2673.jpg" width="50%">
-
-Target behind us.
 
 
 When inside the robot's cutoff radius, report the distance to the point along the robot's forward axis, so we always "reach" the point without having to move sideways. In this diagram `c` is the distance along the robots forward axis.
-
+![within radius](https://user-images.githubusercontent.com/44383226/198455021-007b2e70-d125-423e-8517-9b3f87b98d31.jpg)
 ```
 if (fabs(dist_left) < config.drive_correction_cutoff) 
 {
