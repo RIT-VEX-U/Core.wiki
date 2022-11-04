@@ -10,7 +10,7 @@ Vector2D delta_pos_vec(deg2rad(cur_pos.rot), inches);
 Vector2D setpt_vec = cur_pos_vec + delta_pos_vec;
 ```
 
-<img src="https://user-images.githubusercontent.com/44383226/198423446-7c40d828-5c73-4e72-bf58-ef3f621a2eee.png" width="50%">
+<img src="https://user-images.githubusercontent.com/44383226/198423446-7c40d828-5c73-4e72-bf58-ef3f621a2eee.png" width="30%">
 
 ### drive_to_point
 Drive to point takes the an x and y coordinate of a target and drives to that specified target point. 
@@ -74,7 +74,7 @@ if (dir == directionType::fwd && angle > 90 && angle < 270){
 
 When inside the robot's cutoff radius, report the distance to the point along the robot's forward axis, so we always "reach" the point without having to move sideways. In this diagram `c` is the distance along the robots forward axis.
 
-<img src="https://user-images.githubusercontent.com/44383226/198455021-007b2e70-d125-423e-8517-9b3f87b98d31.jpg" width="50%">
+<img src="https://user-images.githubusercontent.com/44383226/198455021-007b2e70-d125-423e-8517-9b3f87b98d31.jpg" width="30%">
 
 Within Radius
 
@@ -96,6 +96,6 @@ else
   delta_heading = OdometryBase::smallest_angle(current_pos.rot - 180, heading);
 
 ```
-<img src="https://user-images.githubusercontent.com/44383226/198423913-3d440bd6-0ea8-431b-b0a0-3d41b27ec6d4.png" width="50%">
+<img src="https://user-images.githubusercontent.com/44383226/198423913-3d440bd6-0ea8-431b-b0a0-3d41b27ec6d4.png" width="30%">
 
 Finally, we update all the Feedback controllers with these calculated values and take their output values to drive the motors. 
