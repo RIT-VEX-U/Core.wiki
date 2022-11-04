@@ -73,7 +73,9 @@ if (dir == directionType::fwd && angle > 90 && angle < 270){
 
 
 When inside the robot's cutoff radius, report the distance to the point along the robot's forward axis, so we always "reach" the point without having to move sideways. In this diagram `c` is the distance along the robots forward axis.
-![within radius](https://user-images.githubusercontent.com/44383226/198455021-007b2e70-d125-423e-8517-9b3f87b98d31.jpg)
+
+<img src="https://user-images.githubusercontent.com/44383226/198455021-007b2e70-d125-423e-8517-9b3f87b98d31.jpg" width="50%">
+Within Radius
 ```
 if (fabs(dist_left) < config.drive_correction_cutoff) 
 {
