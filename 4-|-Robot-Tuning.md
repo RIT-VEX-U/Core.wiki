@@ -31,6 +31,11 @@ Measure the distance from one corner of the robot to the other. Half of this is 
 # Autonomous Driving
 ## PID Only
 ## Motion Profile
+1. Finding suitable `max_v` and `accel` values.
+The `max_v` or maximum velocity that the robot can drive. If the robot is left to drive at 100% forward, after it has stopped speeding up that is the maximum velocity.
+The `accel` or acceleration is the the rate at which the robot can accelerate using 100% power. 
+
+
 
 # Autonomous Turning
 ## PID Only
