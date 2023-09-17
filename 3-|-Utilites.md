@@ -229,7 +229,106 @@ _<u>Usage Example</u>_
 See [Subsystems | Tank Drive - Autonomous](https://github.com/RIT-VEX-U/Core/wiki/2-%7C-Subsystems#autonomous)
 
 
+# CommandController
+
+A way of decoratively constructing an auto path. 
+
+The two most important functions are:
+- The constructor `CommandController(initializer_list<AutoCommand *> l)`
+- The run function which starts the robot running.
+
+## Simplest Example
+
+```c++
+    CommandController cc{
+        new IntakeUpCommand(intake_solenoid),
+        new DriveForwardCommand(drive_sys, drive_fast_feedback, 10, vex::forward),
+    };
+
+    cc.run();
+```
+
+This will construct a path that lifts an intake then drives forward 10 inches.
+
+## Parallel
+Sometimes you need to do multiple things at once. To control this there is an AutoCommand called Parallel. All commands specified will be run at the same time. Only after all commands have finished or timed out will control move on from parallel
+
+```c++
+
+    CommandController cc{
+
+        new Parallel{
+            new DriveForwardCommand(drive_sys, drive_fast_feedback, 10, vex::forward),
+            new InakeUpCommand(intake_solenoid),
+        },
+        new DriveForwardCommand(drive_sys, drive_fast_feedback, 10, vex::forward),
+
+
+    };
+
+    cc.run();
+
+```
+
+## InOrder
+
+In some cases you will need to do multiple things in order in a Parallel or Branch command. For that there is the InOrder command. It will run its sub commands in the order specified. 
+
+```c++
+    CommandController cc{
+
+        new Parallel{
+            new DriveForwardCommand(drive_sys, drive_fast_feedback, 10, vex::forward),
+            new InOrder{
+                new DelayCommand()
+                new InakeUpCommand(intake_solenoid),
+            }
+        },
+        new DriveForwardCommand(drive_sys, drive_fast_feedback, 10, vex::forward),
+
+
+    };
+
+    cc.run();
+    
+
+```
+
+
+## Branch
+
+```c++
+    CommandController cc{
+        new DoSomething(),
+        new Branch{
+            IfTimePassed(10),
+            new DriveForwardCommand(drive_sts, drive_fast_feedback, 10, vex::forward),
+            new DriveForwardCommand(drive_sts, drive_fast_feedback, -10, vex::forward),
+        },
+        new DoSomethingElse(),
+
+    };
+
+    cc.run();
+```
+This will do something, then when it hits branch, if 10 seconds have passed since the beginning of auto, the drive forward 10 inches will run and if not, the drive backward 10 inches will run. After whichever has run has run, the flow joins back and the program continues.
+
+
+### Condition
+The Branch command takes a Condition as its first argument. A condition is a predicate (function returning a bool) that is executed at runtime. 
+```c++
+class Condition
+{
+public:
+  virtual bool test() = 0;
+};
+```
+Override this class to create your own conditions to control branching in your code.
+
 # Generic Auto
+
+***Deprecated! Use CommandController instead***
+
 [Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/generic_auto.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/generic_auto.cpp)
 
 Autonomous programs at RIT are generally programmed via state machines, which in the past were set up manually for every program ([See example - if you dare](https://github.com/RIT-VEX-U/2019-2020-BIG/blob/master/src/autonomous.cpp#L109)). GenericAuto aimed to fix this by making state definitions easier, with a single `add()` method. Once the states are defined, a single `run()` method will run through all the states, start to end.
