@@ -73,7 +73,7 @@ drive_system.drive_arcade(controller.Axis3.position() / 100.0, controller.Axis1.
 #### Autonomous
 TankDrive has five different function for controlling the robot autonomously: `drive_forward()`, `turn_degrees()`, `drive_to_point()`, `turn_to_heading()` and `pure_pursuit()`.
 
-In order to use any of these, TankDrive requires a tuned Odometry object when initialized. See [Odometry](https://github.com/RIT-VEX-U/Core/wiki/2-%7C-Subsystems#odometry) below and [Robot Tuning](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#odometry) for instructions how to set these up.
+In order to use any of these, TankDrive requires a tuned Odometry object when initialized, and tuned feedback controllers. See [Odometry](https://github.com/RIT-VEX-U/Core/wiki/2-%7C-Subsystems#odometry) below and [Robot Tuning](https://github.com/RIT-VEX-U/Core/wiki/4-%7C-Robot-Tuning#odometry) for instructions how to set these up.
 
 <u>_Relative Motion_</u> (`drive_forward()` and `turn_degrees()`) - The robot will drive X inches forward, relative to it's current position, or turn X degrees relative to it's current rotation. Relative position functions are easier to program and understand, but can be inaccurate over time due to error buildup over multiple maneuvers.
 
@@ -81,11 +81,19 @@ In order to use any of these, TankDrive requires a tuned Odometry object when in
 
 <u>_Method Signatures_</u>
 ```C++
-bool drive_forward(double inches, double speed, double correction, directionType dir);
-bool turn_degrees(double degrees, double percent_speed);
-bool drive_to_point(double x, double y, double speed, double correction_speed, vex::directionType direction=vex::directionType::fwd);
-bool turn_to_heading(double heading_deg, double speed);
-bool pure_pursuit(std::vector<PurePursuit::hermite_point> path, double radius, double speed, double res, directionType dir=fwd);
+// Manual feedback entry (to control speed)
+bool drive_forward(double inches, directionType dir, Feedback &feedback, double max_speed=1);
+bool turn_degrees(double degrees, Feedback &feedback, double max_speed=1);
+bool drive_to_point(double x, double y, vex::directionType dir, Feedback &feedback, double max_speed=1);
+bool turn_to_heading(double heading_deg, Feedback &feedback, double max_speed=1);
+bool pure_pursuit(std::vector<point_t> path, directionType dir, double radius, Feedback &feedback, double max_speed=1);
+
+// Default feedback (in robot_specs_t)
+bool drive_forward(double inches, directionType dir, double max_speed=1);
+bool turn_degrees(double degrees, double max_speed=1);
+bool drive_to_point(double x, double y, vex::directionType dir, double max_speed=1);
+bool turn_to_heading(double heading_deg, double max_speed=1);
+bool pure_pursuit(std::vector<point_t> path, directionType dir, double radius, double max_speed=1);
 ```
 
 All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [GenericAuto Class](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#generic-auto) (or the under development ACS system). For testing purposes, you can call them in a loop.
