@@ -241,8 +241,8 @@ The two most important functions are:
 
 ```c++
     CommandController cc{
-        new IntakeUpCommand(intake_solenoid),
-        new DriveForwardCommand(drive_sys, drive_fast_feedback, 10, vex::forward),
+        drive_sys.TurnDegreesCmd(90),
+        drive_sys.DriveForwardCmd(10, vex::reverse),
     };
 
     cc.run();
