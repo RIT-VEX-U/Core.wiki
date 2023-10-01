@@ -96,7 +96,7 @@ bool turn_to_heading(double heading_deg, double max_speed=1);
 bool pure_pursuit(std::vector<point_t> path, directionType dir, double radius, double max_speed=1);
 ```
 
-All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [GenericAuto Class](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#generic-auto) (or the under development ACS system). For testing purposes, you can call them in a loop.
+All of the functions run asynchronously, meaning when called it will immediately exit with a status of whether or not the movement has completed. These autonomous functions are generally run through a manager, such as the [ACS (Auto Command Structure) system](https://github.com/RIT-VEX-U/Core/wiki/3-%7C-Utilites#commandcontroller). For testing purposes, you can call them in a loop.
 
 <u>_Usage Examples_</u>
 ```C++
@@ -108,17 +108,22 @@ while ( drive_system.turn_to_heading(180, 1.0) == false ) { vexDelay(50); }
 
 // OR
 
-std::vector<PurePursuit::hermite_point> path = {
-    {.x=0, .y=0, .dir=deg2rad(90), .mag=12},
-    {.x=24, .y=24, .dir=deg2rad(90), .mag=12}
+std::vector<point_t> path1 = {
+   {.x=0, .y=0},
+   {.x=0, .y=24},
+   {.x=24, .y=24}
 };
+
 // Add each "command" to the queue
-GenericAuto auto1;
-auto1.add([](){ return drive_system.drive_forward(12, 0.8, 1.0, directionType::fwd); });
-auto1.add([](){ return drive_system.turn_degrees(90, 1.0); });
-auto1.add([](){ return drive_system.drive_to_point(12, 12, 0.8, 1.0, directionType::fwd); });
-auto1.add([](){ return drive_system.turn_to_heading(180, 1.0); });
-auto1.add([](){ return drive_system.pure_pursuit(path, 12, 0.8, 20, directionType::fwd); });
+CommandController auto1;
+auto1.add({
+    new DriveForwardCommand(drive_sys, drive_pid, 12, directionType::fwd, .4),
+    new TurnDegreesCommand(drive_sys, turn_pid, 90, .5),
+    new DriveToPointCommand(drive_sys, drive_mprofile, 24, 24, directionType::rev),
+    new TurnToHeadingCommand(drive_sys, turn_mprofile, 270),
+    new PurePursuitCommand(drive_sys, drive_mprofile, path1, directionType::fwd, 12)
+});
+
 // Run each command in order
 auto1.run();
 ```
