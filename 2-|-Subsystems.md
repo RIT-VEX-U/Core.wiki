@@ -363,3 +363,57 @@ double getRPM();        //returns the measured RPM of the flywheel
 void stopMotors();     //stops the motors
 void stop();           //stops the motors and the background tasks that try to get them to achieve a set speed
 ```
+
+
+
+
+# Screen
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/subsystems/screen.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/subsystems/screen.cpp)
+The Screen system (`screen.h`) allows for a slideshow like way of showing information on the brain screen.
+
+to start a screen task: 
+```c++
+std::vector<screen::Page *> pages = {...}
+
+screen::start_screen(Brain.Screen, pages);
+```
+
+## Builtin Pages
+The `screen.h` file has some builtin screens that are used in pretty much every competition.
+
+### OdometryPage
+
+The Odometry Page presents the robots state estimation alongside a pretty map of the field.
+The field map must be loaded on the SD card at `vex_field_240p.png`. If it is not, only a textual representation of the pose will be shown
+Additionally, the constructor takes a width and height parameter that defines the bounding box of the robot. This will be used in the visualization. 
+
+```c++
+OdometryTank odom{left_motors, right_motors, robot_cfg};
+pages = {new screen::OdometryPage(odom, 12, 12, true)};
+
+```
+
+### StatsPage
+
+The Stats page presents information about motors and the battery.
+It shows the temperature, port, name and plugged-in-ness of motors and the temperature, percentage and voltage of the battery.
+To create a StatsPage, you  first need a `std::map` of names and motors, then construct the page with that map.  
+
+
+```c++
+std::map<std::string, vex::motor &> motor_names = {
+    {"left f", left_front},
+    {"left m", left_middle},
+    {"left b", left_back},
+    {"left r", left_raised},
+
+    {"right f", right_front},
+    {"right m", right_middle},
+    {"right b", right_back},
+    {"right r", right_raised},
+
+    {"cata L", cata_l},
+    {"cata R", cata_r},
+};
+pages = {new screen::StatsPage(motor_names)};
+```
