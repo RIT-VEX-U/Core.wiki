@@ -248,7 +248,7 @@ The two most important functions are:
     cc.run();
 ```
 
-This will construct a path that lifts an intake then drives forward 10 inches.
+This will construct a path that turns 90 degrees then drives forward 10 inches.
 
 ## Parallel
 Sometimes you need to do multiple things at once. To control this there is an AutoCommand called Parallel. All commands specified will be run at the same time. Only after all commands have finished or timed out will control move on from parallel
