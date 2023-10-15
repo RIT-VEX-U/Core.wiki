@@ -417,3 +417,25 @@ _<u>Method Headers</u>_
 void MovingAverage::add_entry(double n);
 double MovingAverage::get_average();
 ```
+
+
+#### Object Creation
+```C++
+ExponentialMovingAverage myMovingAverage(10);          // Create with window size of 10
+ExponentialMovingAverage myMovingAverage(10, 2.0);     // Create with window size of 5 and starting value of 2.0
+```
+#### Usage
+There are two parts to using a ExponentialMovingAverage: feeding in measurements and reading the smoothed value. 
+1. As the main loop runs, add measurements to the moving average using ```add_entry(value)```. 
+2. When you need to use the value, call ```get_average()``` to calculate the average in the window specified. (note: if the size of the window is large, try to avoid repeatedly calling get_average in a single iteration because it loops through all the data to calculate the smoothed value)
+
+_<u>Method Headers</u>_
+```C++
+void ExponentialMovingAverage::add_entry(double n);
+double ExponentialMovingAverage::get_average();
+```
+
+## Comparison of Simple and Exponential
+
+![image](https://github.com/RIT-VEX-U/Core/assets/44383226/0f4d8fea-76bc-4826-9478-e2747f1bc7e3)
+
