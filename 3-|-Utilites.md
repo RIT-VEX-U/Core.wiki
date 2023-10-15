@@ -419,6 +419,9 @@ double MovingAverage::get_average();
 ```
 
 
+# Exponential Moving Average
+An exponential moving average  (sometimes called a windowed average) is a way of smoothing out noisy sensor data. Assuming the noise is evenly distributed above and below the actual value, the average will converge to the actual value. It differs from a simple moving average in that it weights recent readings more heavily than old readings meaning the output lags less but is more susceptible to noise.
+
 #### Object Creation
 ```C++
 ExponentialMovingAverage myMovingAverage(10);          // Create with window size of 10
