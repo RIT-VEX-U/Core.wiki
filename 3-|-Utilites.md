@@ -362,13 +362,6 @@ my_auto.add( [](){ return drive_system.turn_to_heading(90, 1.0); } );
 my_auto.run(true);
 ```
 
-# Auto Chooser
-[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/auto_chooser.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/auto_chooser.cpp)
-
-During a season, we usually code between 4 and 6 autonomous programs. Most teams will change their entire robot program as a way of choosing autonomi, but this may cause issues if you have an emergency patch to upload during a competition. This class was built as a way of using the robot screen to list autonomous programs, and the touchscreen to select them.
-
-![PXL_20220320_183232246](https://user-images.githubusercontent.com/12285261/190712136-92be7a95-1a38-4a43-8736-2555994b5ba4.jpg)
-
 #### Object Creation
 ```C++
 AutoChooser my_autochooser(Brain);
