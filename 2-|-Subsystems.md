@@ -378,6 +378,28 @@ std::vector<screen::Page *> pages = {...}
 screen::start_screen(Brain.Screen, pages);
 ```
 
+## Builtin Widgets
+
+These button and slider are included for your page development needs
+
+### Slider
+Updates a double based off of a slider on screen
+
+```c++
+// at creation
+double val = 0;
+Slider slider =  Slider(val, 0.0, 0.5, Rect{{60, 20}, {210, 60}}, "Val"),
+
+// in the update() function of the page
+if (slider.update(was_pressed, x, y)){
+    printf("updated\n");
+]
+
+// in the draw() function of the page
+slider.draw(scr, first_draw, frame_number);
+
+```
+
 ## Builtin Pages
 The `screen.h` file has some builtin screens that are used in pretty much every competition.
 
@@ -436,3 +458,16 @@ Then, at the start of `autonomous` you can call
 
 
 ![auto_screen](https://github.com/RIT-VEX-U/Core/assets/44383226/625cff54-6c10-4a46-9031-e93ced793d41)
+
+### Pid Tuning Page
+
+A page that allows the tuning of an arbitrary pid controller
+
+```c++
+PID pid_con = new PID(...);
+pages = {new PIDPage(pid_con, "My Pid")};
+```
+then when tuning simply use your PID control as usual. Whenever you make an adjustment on the screen, the PID controller will automatically update. 
+
+![pid](https://github.com/RIT-VEX-U/Core/assets/44383226/3ba489ba-a85e-46f7-b193-820cbf33b0f1)
+
