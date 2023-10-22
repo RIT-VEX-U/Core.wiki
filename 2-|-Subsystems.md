@@ -393,6 +393,10 @@ pages = {new screen::OdometryPage(odom, 12, 12, true)};
 
 ```
 
+![odom](https://github.com/RIT-VEX-U/Core/assets/44383226/887c5a87-334b-4bff-b3cc-f60a509c525d)
+
+
+
 ### StatsPage
 
 The Stats page presents information about motors and the battery.
@@ -403,17 +407,32 @@ To create a StatsPage, you  first need a `std::map` of names and motors, then co
 ```c++
 std::map<std::string, vex::motor &> motor_names = {
     {"left f", left_front},
-    {"left m", left_middle},
-    {"left b", left_back},
-    {"left r", left_raised},
+    {"left b", left_middle},
 
     {"right f", right_front},
-    {"right m", right_middle},
     {"right b", right_back},
-    {"right r", right_raised},
-
-    {"cata L", cata_l},
-    {"cata R", cata_r},
 };
 pages = {new screen::StatsPage(motor_names)};
 ```
+![motor_screen](https://github.com/RIT-VEX-U/Core/assets/44383226/f45686f1-fb3f-4a4a-9d66-3d695bf9c503)
+
+
+### Autochooser
+
+[Header](https://github.com/RIT-VEX-U/Core/blob/master/include/utils/auto_chooser.h) | [Source](https://github.com/RIT-VEX-U/Core/blob/master/src/utils/auto_chooser.cpp)
+
+During a season, we usually code between 4 and 6 autonomous programs. Most teams will change their entire robot program as a way of choosing autonomi, but this may cause issues if you have an emergency patch to upload during a competition. This class was built as a way of using the robot screen to list autonomous programs, and the touchscreen to select them.
+
+
+```c++
+chooser = new AutoChooser({"Auto 1", "Auto 2", "Auto 3", "Auto 4"}
+
+pages = {chooser),
+screen.run(Brain.Screen, pages);
+```
+
+Then, at the start of `autonomous` you can call 
+`chooser->get_choice()` which will return an index to the selected one. By default, the first choice is selected
+
+
+![auto_screen](https://github.com/RIT-VEX-U/Core/assets/44383226/625cff54-6c10-4a46-9031-e93ced793d41)
