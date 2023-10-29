@@ -392,6 +392,10 @@ else if( choice == "Do Thing 2")
     thing_2_auto.run(true);
 ```
 
+# Filter Base Class
+
+An interface for filters.
+
 # Moving Average
 A moving average  (sometimes called a windowed average) is a way of smoothing out noisy sensor data. Assuming the noise is evenly distributed above and below the actual value, the average will converge to the actual value. 
 
@@ -403,12 +407,12 @@ MovingAverage myMovingAverage(10, 2.0);     // Create with window size of 5 and 
 #### Usage
 There are two parts to using a MovingAverage: feeding in measurements and reading the smoothed value. 
 1. As the main loop runs, add measurements to the moving average using ```add_entry(value)```. 
-2. When you need to use the value, call ```get_average()``` to calculate the average in the window specified. (note: if the size of the window is large, try to avoid repeatedly calling get_average in a single iteration because it loops through all the data to calculate the smoothed value)
+2. When you need to use the value, call ```get_value``` to calculate the average in the window specified. (note: if the size of the window is large, try to avoid repeatedly calling get_value in a single iteration because it loops through all the data to calculate the smoothed value)
 
 _<u>Method Headers</u>_
 ```C++
 void MovingAverage::add_entry(double n);
-double MovingAverage::get_average();
+double MovingAverage::get_value();
 ```
 
 
@@ -423,12 +427,12 @@ ExponentialMovingAverage myMovingAverage(10, 2.0);     // Create with window siz
 #### Usage
 There are two parts to using a ExponentialMovingAverage: feeding in measurements and reading the smoothed value. 
 1. As the main loop runs, add measurements to the moving average using ```add_entry(value)```. 
-2. When you need to use the value, call ```get_average()``` to calculate the average in the window specified. (note: if the size of the window is large, try to avoid repeatedly calling get_average in a single iteration because it loops through all the data to calculate the smoothed value)
+2. When you need to use the value, call ```get_value()``` to calculate the average in the window specified. (note: if the size of the window is large, try to avoid repeatedly calling get_value in a single iteration because it loops through all the data to calculate the smoothed value)
 
 _<u>Method Headers</u>_
 ```C++
 void ExponentialMovingAverage::add_entry(double n);
-double ExponentialMovingAverage::get_average();
+double ExponentialMovingAverage::get_value();
 ```
 
 ## Comparison of Simple and Exponential
