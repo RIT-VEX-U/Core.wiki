@@ -339,18 +339,18 @@ Follow [the VEX API documentation](https://api.vexcode.cloud/v5/class/classvex_1
 #### Object Creation
 There are 4 ways to create a flywheel object, each corresponding to a different control scheme.
 ``` C++
-// Creates a Flywheel using PID + Feedforward control
-Flywheel(motor_group &motors, PID::pid_config_t &pid_config, FeedForward::ff_config_t &ff_config, const double ratio);
-// Creates a Flywheel using only Feedforward control
-Flywheel(motor_group &motors, FeedForward::ff_config_t &ff_config, const double ratio);
-// Creates a Flywheel using Take Back Half for control
-Flywheel(motor_group &motors, double tbh_gain, const double ratio);
-// Creates a Flywheel using Bang Bang for control
-Flywheel(motor_group &motors, const double ratio);
+vex::motor_group motors = ...;
+FeedbackController controller = ...;
+Feedforward::ff_config_t helper = {.kV = 0.01};
+MovingAverage filter = ...;
+
+// Creates a Flywheel with an 18 : 1 gear ratio from motor output to flywheel speed
+Flywheel fw(motors, controller helper, 18.0, filt);
+
 ```
 There are two main modes of control for a flywheel - RPM control and Raw control. RPM Control uses the control method specified when creating a Flywheel object to reach and stay at a set point. 
 ```C++
-setRPM(desired_rpm);
+spin_rpm(desired_rpm);
 ```
 Manual control spins the motor at -100% to 100% (-1 to 1). This works by setting the output voltage of the motor.
 ```C++
@@ -358,10 +358,11 @@ spin_manual(double speed, directionType dir=fwd);
 ```
 Other helpful functions include
 ```C++
-double getDesiredRPM(); //returns the RPM that the flywheel is trying to achieve.
+double get_target //returns the RPM that the flywheel is trying to achieve.
 double getRPM();        //returns the measured RPM of the flywheel
-void stopMotors();     //stops the motors
 void stop();           //stops the motors and the background tasks that try to get them to achieve a set speed
+bool is_on_target();   // returns true if the flywheel is on target according to the feedback controller
+screen::Page *Page()   // return an informational page displaying stats about the flywheel system for the Screen subsystem
 ```
 
 
