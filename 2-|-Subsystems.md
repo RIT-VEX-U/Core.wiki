@@ -364,6 +364,7 @@ void stop();           //stops the motors and the background tasks that try to g
 bool is_on_target();   // returns true if the flywheel is on target according to the feedback controller
 screen::Page *Page()   // return an informational page displaying stats about the flywheel system for the Screen subsystem
 ```
+![flywheel_page](https://github.com/RIT-VEX-U/Core/assets/44383226/5f69c2a9-55da-4db3-b2f4-2f616ad311ed)
 
 
 
@@ -400,6 +401,9 @@ if (slider.update(was_pressed, x, y)){
 slider.draw(scr, first_draw, frame_number);
 
 ```
+![sliders](https://github.com/RIT-VEX-U/Core/assets/44383226/ed473ba3-6330-43e2-91d3-4f8c889d2bd9)
+
+
 
 ## Builtin Pages
 The `screen.h` file has some builtin screens that are used in pretty much every competition.
