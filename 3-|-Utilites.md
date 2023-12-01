@@ -407,7 +407,7 @@ MovingAverage myMovingAverage(10, 2.0);     // Create with window size of 5 and 
 #### Usage
 There are two parts to using a MovingAverage: feeding in measurements and reading the smoothed value. 
 1. As the main loop runs, add measurements to the moving average using ```add_entry(value)```. 
-2. When you need to use the value, call ```get_value``` to calculate the average in the window specified. (note: if the size of the window is large, try to avoid repeatedly calling get_value in a single iteration because it loops through all the data to calculate the smoothed value)
+2. When you need to use the value, call ```get_value``` to calculate the average in the window specified.
 
 _<u>Method Headers</u>_
 ```C++
